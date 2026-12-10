@@ -10,6 +10,7 @@ og_description: >-
 tags: strapi, node, esm, javascript
 created_at: "2026-10-27T09:00:00.000Z"
 published_at: "2026-10-27T09:00:00.000Z"
+edited_at: "2026-12-10T16:00:00.000Z"
 ---
 
 We moved part of our Strapi 5 codebase to ES modules. Type-checking passed, unit tests passed, and then Strapi crashed at boot with an error about `lodash`, a library we never import ourselves. The fix for that one crash turned out to be the easy part: underneath it was a second problem that would have quietly turned our 401s and 403s into 500s 😬.
@@ -57,7 +58,7 @@ registerHooks({
 
 Here's what goes wrong, why the obvious fixes don't help, and how to wire the hook into every way Strapi runs.
 
-> 📝 Everything here was seen on Strapi 5.57.0 and Node 24.21.
+> 📝 Everything here was seen on Strapi 5.57.0 and Node 24.21, and re-checked on Strapi 5.66.0 and Node 24.23.
 
 ## The crash
 
@@ -112,7 +113,7 @@ A resolve hook covers all of them, including indirect ones, and isn't tied to a 
 
 [`module.registerHooks`](https://nodejs.org/api/module.html#moduleregisterhooksoptions) (Node 22.15+ and 24) registers synchronous, in-thread hooks that run for both `import` and `require`. The `resolve` hook gets every specifier along with the conditions Node is about to match against the `exports` map. For `@strapi/*` specifiers resolved with `import`, the hook from the tl;dr resolves them as if they had been `require`d. Everything else passes through untouched.
 
-> 💡 Add `require`, don't just remove `import`. In 32 of the 34 `@strapi` entries with an `import` condition, `default` points at the same file as `require`. But `@strapi/provider-email-nodemailer` (`.` and `./utils`) has no `default`, so removing `import` alone throws `ERR_PACKAGE_PATH_NOT_EXPORTED`.
+> 💡 Add `require`, don't just remove `import`. In nearly every `@strapi` entry with an `import` condition, `default` points at the same file as `require`. But up to at least Strapi 5.57, `@strapi/provider-email-nodemailer` (`.` and `./utils`) has no `default`, so removing `import` alone throws `ERR_PACKAGE_PATH_NOT_EXPORTED`. Strapi 5.66 adds the missing `default`, but adding `require` works on every version.
 
 The admin panel isn't affected: Vite doesn't use Node's resolver, so the admin bundles keep using the ESM builds, which is what you want there.
 
@@ -122,7 +123,7 @@ The hook only helps if it's registered before anything else loads, everywhere St
 
 #### 1. package.json scripts
 
-Use `NODE_OPTIONS` rather than a bare `--require`, as shown in the tl;dr. `strapi develop` forks a child process for the server, and only `NODE_OPTIONS` reaches it.
+Use `NODE_OPTIONS`, as shown in the tl;dr. A script that calls `strapi develop` has no place for a bare `--require`, since everything after `strapi` goes to the CLI. And `NODE_OPTIONS` also reaches the child process that `strapi develop` forks for the server.
 
 #### 2. Docker
 
