@@ -145,6 +145,7 @@ type NonEmpty = Brand<string, "NonEmpty">;
 
 type Name = Trimmed & NonEmpty;
 
+declare function trimmed(raw: string): Trimmed;
 declare function saveName(value: Name): void;
 
 saveName(trimmed("Andrei"));
@@ -162,12 +163,24 @@ If you want brands that stack, make the phantom property a map:
 ```ts
 declare const brand: unique symbol;
 
-type Brand<T, B extends string> = T & { readonly [brand]: { [K in B]: true } };
+type Brand<T, B extends string> = T & {
+	readonly [brand]: { readonly [K in B]: true };
+};
 ```
 
 Intersecting now merges the two maps instead of colliding, and the narrower type stays assignable to each half:
 
 ```ts
+type Trimmed = Brand<string, "Trimmed">;
+type NonEmpty = Brand<string, "NonEmpty">;
+
+type Name = Trimmed & NonEmpty; // the same type as Brand<string, "Trimmed" | "NonEmpty">
+
+declare function trimmed(raw: string): Trimmed;
+declare function parseName(raw: string): Name;
+declare function collapse(value: Trimmed): Trimmed;
+declare function saveName(value: Name): void;
+
 saveName(parseName("Andrei"));
 collapse(parseName("Andrei")); // a Name is still a Trimmed
 saveName(trimmed("Andrei")); // TS2345, a Trimmed is not a Name
