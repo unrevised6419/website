@@ -9,7 +9,7 @@ og_description: >-
     ESM builds. createRequire loads CommonJS.
 tags: strapi, node, esm, javascript
 created_at: "2026-12-06T09:00:00.000Z"
-published_at: "2026-12-06T09:00:00.000Z"
+published_at: "2026-12-10T15:39:00.000Z"
 ---
 
 You publish your Strapi plugin, or an upload or email provider, as a modern ESM-only package. Node 24 can `require()` ES modules, so a plain CommonJS Strapi app should load it just fine. Instead, the app crashes at boot with an error about `lodash`, a library your plugin never imports. And the people installing your plugin can't easily fix it on their side.
