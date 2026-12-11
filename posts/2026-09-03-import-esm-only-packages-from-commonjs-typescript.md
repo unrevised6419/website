@@ -8,6 +8,7 @@ og_description: "A CommonJS file loses the types of an ESM-only package. The res
 tags: typescript, esm, commonjs, vite, node
 created_at: "2026-09-03T09:00:00.000Z"
 published_at: "2026-09-03T10:00:00.000Z"
+edited_at: "2026-09-03T10:00:00.000Z"
 ---
 
 You ship a CommonJS tool, a [rollup](https://rollupjs.org/) plugin or a CLI, and all you want are the types of an ESM-only package like [Vite](https://vite.dev/). A type import should be harmless, yet TypeScript refuses it, and older versions fail with an error that points you in completely the wrong direction.

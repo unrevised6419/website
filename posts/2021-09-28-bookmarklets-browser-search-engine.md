@@ -7,7 +7,7 @@ description: >-
 og_description: "Add custom search engines to the browser address bar, write bookmarklets, then combine both to run scripts from a query."
 tags: javascript, bookmarklet, search, engine
 created_at: "2021-09-28T16:43:50.851Z"
-edited_at: null
+edited_at: "2021-09-29T19:38:37.255Z"
 published_at: "2021-09-29T19:38:37.255Z"
 ---
 

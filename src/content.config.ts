@@ -15,8 +15,9 @@ const blog = defineCollection({
 		// previews truncate. Search results and the post list keep `description`.
 		og_description: z.string().max(125),
 		created_at: z.coerce.date(),
-		edited_at: z.coerce.date().optional(),
-		published_at: z.coerce.date().optional(),
+		published_at: z.coerce.date(),
+		// Same as published_at until the post is edited after publishing.
+		edited_at: z.coerce.date(),
 	}),
 });
 

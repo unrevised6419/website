@@ -8,6 +8,7 @@ og_description: "Migrate patch-package patches to pnpm patch in a few steps: the
 tags: pnpm, patch-package, npm, node
 created_at: "2026-06-17T09:30:00.000Z"
 published_at: "2026-06-17T10:00:00.000Z"
+edited_at: "2026-06-17T10:00:00.000Z"
 ---
 
 If you moved your project to [pnpm](https://pnpm.io/), you probably still have a `patches/` folder full of `patch-package` patches. pnpm has its own patching mechanism built in, so there is no need to keep `patch-package` around as an extra dependency.

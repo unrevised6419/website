@@ -7,7 +7,7 @@ description: >-
 og_description: "JSX does not allow HTML comments. For learning purposes, here is how to trick React into rendering a real HTML comment node."
 tags: html, react, javascript, typescript
 created_at: "2021-11-25T23:26:03.368Z"
-edited_at: null
+edited_at: "2021-11-26T00:06:35.595Z"
 published_at: "2021-11-26T00:06:35.595Z"
 ---
 

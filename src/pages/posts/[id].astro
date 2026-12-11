@@ -17,15 +17,15 @@ const metadata = [
 		name: "Created At",
 		value: post.data.created_at.toLocaleDateString(),
 	},
-	post.data.edited_at && {
-		name: "Updated At",
-		value: post.data.edited_at.toLocaleDateString(),
-	},
-	post.data.published_at && {
+	{
 		name: "Published At",
 		value: post.data.published_at.toLocaleDateString(),
 	},
-].filter(Boolean);
+	{
+		name: "Updated At",
+		value: post.data.edited_at.toLocaleDateString(),
+	},
+];
 ---
 
 <Layout

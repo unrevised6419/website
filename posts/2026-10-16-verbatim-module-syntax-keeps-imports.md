@@ -10,6 +10,7 @@ og_description: >-
 tags: typescript, esbuild, swc, node
 created_at: "2026-10-16T09:00:00.000Z"
 published_at: "2026-10-16T09:00:00.000Z"
+edited_at: "2026-10-16T09:00:00.000Z"
 ---
 
 For years I believed `verbatimModuleSyntax` was the TypeScript option that removes unused and type-only imports from the output. A types-only package that kept breaking at runtime showed me I had it exactly backwards 🙈.

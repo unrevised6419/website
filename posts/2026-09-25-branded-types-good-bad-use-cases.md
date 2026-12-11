@@ -8,6 +8,7 @@ og_description: "Brands pay off for dates, sanitization, money, ids and validate
 tags: typescript, types, branded-types, zod, date
 created_at: "2026-09-25T11:00:00.000Z"
 published_at: "2026-09-25T12:00:00.000Z"
+edited_at: "2026-09-25T12:00:00.000Z"
 ---
 
 Once you learn branded types, it's tempting to brand everything. Some brands catch real bugs that nothing else would; others just add ceremony and casts. Here's how I decide which is which, with the cases where branding pays off and the ones where it doesn't.
