@@ -20,7 +20,10 @@ const sortedPosts = posts.toSorted((a, b) => {
 							href={`/posts/${post.id}`}
 							class="block after:absolute after:inset-0 focus:outline-hidden"
 						>
-							<p class="truncate font-medium">
+							<p
+								class="truncate font-medium"
+								transition:name={`post-title-${post.id}`}
+							>
 								{post.data.title}
 							</p>
 						</a>
